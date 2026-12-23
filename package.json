@@ -1,0 +1,31 @@
+{
+  "name": "oper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node skrip/bangun.js",
+    "dev": "npm run build && node uji/server.js",
+    "test": "node --test uji/uji.js",
+    "uji:peramban": "npm run build && node uji/peramban.js",
+    "siapkan": "node --env-file=.env.local skrip/siapkan.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource/chango": "^5.3.1",
+    "@vercel/functions": "^4.0.7",
+    "client-zip": "^2.6.0",
+    "pg": "^8.23.1",
+    "qr": "^0.7.2",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.49.1"
+  }
+}

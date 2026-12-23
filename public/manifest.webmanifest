@@ -1,0 +1,22 @@
+{
+  "name": "Oper",
+  "short_name": "Oper",
+  "description": "Oper file langsung antarperangkat.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f9b3c2",
+  "theme_color": "#f9b3c2",
+  "icons": [
+    { "src": "/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/ikon-penuh.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/bagikan",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "title": "title", "text": "text", "url": "url", "files": [{ "name": "file", "accept": ["*/*"] }] }
+  }
+}

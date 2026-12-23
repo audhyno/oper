@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Oper: kirim file langsung antarperangkat</title>
+<meta name="description" content="Kirim foto, video, dokumen, dan folder dari HP ke laptop atau sebaliknya. Pindai kode, lalu oper. Tanpa akun, tanpa aplikasi, tidak disimpan di server.">
+<meta name="theme-color" content="#f9b3c2">
+<meta property="og:title" content="Oper">
+<meta property="og:description" content="Kirim file langsung antarperangkat. Pindai, lalu oper.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oper-rantang.vercel.app/">
+<meta property="og:image" content="https://oper-rantang.vercel.app/kartu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/huruf/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/gaya.css">
+<script type="module" src="/js/aplikasi.js"></script>
+</head>
+<body class="sendiri">
+<canvas id="panggung" aria-hidden="true"></canvas>
+
+<header class="atas">
+  <p class="merek">Oper</p>
+  <nav>
+    <button class="plat kecil" id="bTambah">Tambah perangkat</button>
+    <button class="plat kecil" id="bKiriman">Kiriman <b id="nKiriman" hidden></b></button>
+    <button class="plat kecil bulat" id="bAtur" aria-label="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
+  </nav>
+</header>
+
+<main>
+  <section class="sambut">
+    <h1>Oper file ke perangkat sebelah</h1>
+    <p>Foto, video, dokumen, sampai satu folder penuh. Langsung dari perangkat ke perangkat, tidak disimpan di server mana pun.</p>
+  </section>
+  <section class="undang" id="undang" aria-label="Sambungkan perangkat lain">
+    <div class="piring"><canvas aria-hidden="true"></canvas><div class="qr" id="qr"></div></div>
+    <div class="cara">
+      <p class="petunjuk">Pindai dengan kamera perangkat lain, atau buka <b id="alamat"></b> di sana dan ketik kode ini.</p>
+      <p class="kode" id="kode" aria-live="polite">&nbsp;</p>
+      <div class="baris"><button class="teks" id="bSalin">Salin link</button><button class="teks" id="bPindai">Pindai kode</button></div>
+      <form id="fKode"><label for="iKode">Punya kode dari perangkat lain?</label><div><input id="iKode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="6 huruf"><button class="plat">Sambungkan</button></div><p class="galat" id="gKode" role="alert"></p></form>
+    </div>
+  </section>
+  <div id="tanda"></div>
+  <ul id="label"></ul>
+</main>
+
+<footer class="aksi"><p id="ajakan" role="status"></p><div id="tombol"></div></footer>
+<div id="roti" role="status" aria-live="polite"></div>
+<div id="jatuhkan" hidden><p>Lepaskan di sini</p></div>
+<input type="file" id="iFile" multiple hidden><input type="file" id="iFolder" webkitdirectory hidden><input type="file" id="iKamera" accept="image/*" capture="environment" hidden>
+
+<dialog id="dUndang" aria-labelledby="jUndang"><h2 id="jUndang">Tambah perangkat</h2><div id="tempatUndang"></div></dialog>
+<dialog id="dKiriman" class="laci" aria-labelledby="jKiriman"><h2 id="jKiriman">Kiriman</h2><div id="daftar"></div></dialog>
+<dialog id="dTulis" aria-labelledby="jTulis"><form method="dialog"><h2 id="jTulis">Kirim teks atau link</h2><textarea id="iTeks" rows="6" aria-labelledby="jTulis" placeholder="Tulis atau tempel di sini"></textarea><div class="baris kanan" id="tujuanTeks"></div></form></dialog>
+<dialog id="dBaca" aria-labelledby="jBaca"><h2 id="jBaca"></h2><p id="isiBaca"></p><div class="baris kanan" id="aksiBaca"></div></dialog>
+<dialog id="dPindai" aria-labelledby="jPindai"><h2 id="jPindai">Arahkan ke kode di perangkat lain</h2><div class="lensa"><video id="vPindai" playsinline muted></video></div><p id="gPindai" role="status"></p></dialog>
+<dialog id="dBantu" aria-labelledby="jBantu"><h2 id="jBantu"></h2><p>Dua perangkat ini belum bisa bertemu langsung. Biasanya karena jaringannya berbeda atau WiFi-nya melarang perangkat saling bicara.</p><ol><li>Sambungkan keduanya ke WiFi yang sama. Kalau itu WiFi umum, nyalakan hotspot dari salah satu HP.</li><li>Matikan VPN di kedua perangkat.</li><li>Biarkan halaman Oper tetap terbuka di keduanya.</li></ol><div class="baris kanan"><button class="plat utama" id="bCoba">Coba lagi</button></div></dialog>
+<dialog id="dAtur" aria-labelledby="jAtur"><h2 id="jAtur">Pengaturan</h2>
+  <form id="fNama"><label for="iNama">Nama perangkat ini</label><div><input id="iNama" maxlength="24" autocomplete="off"><button class="plat">Simpan nama</button></div></form>
+  <label class="saklar"><input type="checkbox" id="sIngat"><span>Ingat ruang ini<small>Buka Oper lain kali, langsung tersambung lagi. Nyalakan juga di perangkat satunya.</small></span></label>
+  <label class="saklar"><input type="checkbox" id="sOtomatis"><span>Simpan otomatis<small>File yang sampai langsung masuk ke folder unduhan.</small></span></label>
+  <label class="saklar"><input type="checkbox" id="sKabar"><span>Beri tahu saat file sampai<small>Notifikasi muncul saat Oper sedang tidak dilihat.</small></span></label>
+  <label class="saklar"><input type="checkbox" id="sBunyi"><span>Bunyi</span></label>
+  <div class="baris"><button class="plat" id="bGanti">Ganti kode ruang</button><button class="plat" id="bKeluar">Pindah ke ruang baru</button></div>
+  <details><summary>Bagaimana file dikirim?</summary><p>Server Oper hanya mempertemukan perangkat, lalu keduanya tersambung langsung dan terenkripsi dengan WebRTC. Server tidak menerima isi atau nama file. File yang diterima tersimpan di peramban ini sampai halaman ditutup, jadi simpan dulu sebelum pergi.</p></details>
+</dialog>
+<noscript><p style="padding:6rem 1.5rem">Oper butuh JavaScript untuk menyambungkan perangkat.</p></noscript>
+</body>
+</html>
