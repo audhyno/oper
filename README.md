@@ -1,5 +1,9 @@
 # Oper
 
+**Coba: https://oper-rantang.vercel.app**
+
+[![Rantang enamel hijau berisi file yang siap dioper](public/kartu.jpg)](https://oper-rantang.vercel.app)
+
 Kirim file langsung antarperangkat lewat peramban. Buka Oper di laptop, pindai piringnya dengan HP, lalu oper. Tanpa akun dan tanpa aplikasi.
 
 Tiap file menjadi satu susun rantang enamel. Rantang dikerek keluar dari tepi atas layar pengirim, lalu turun di layar penerima. Posisinya mengikuti byte yang benar-benar sampai: 0 sampai 50% di layar pengirim, 50 sampai 100% di layar penerima.
